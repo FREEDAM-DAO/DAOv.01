@@ -1,0 +1,17 @@
+[
+  {
+    "check": "hero-lines",
+    "reason": "Final h1 'Mint your soulbound FRDM-ID.' is 28 characters and sets in 3 lines at 1440 (h1 bottom y324 of 900) and 3 at 390 (bottom y224 of 844); only the checker's synthetic 48-character fill exceeds the collage hero's 3-line budget. Shipped headline verified to fit by headless render.",
+    "target": "section.hero h1"
+  },
+  {
+    "check": "hero-maxchars",
+    "reason": "Shipped 28-character h1 ends above the 844px phone fold with the art frame; only the synthetic 48-character fill overflows past y844. Verified by headless render at 390x844.",
+    "target": "section.hero.hero--collage"
+  },
+  {
+    "check": "row-lines",
+    "target": "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6",
+    "reason": "The dealt collage hero (heroes.json) cuts its product window past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel. Same composition shipped gate-PASS on /vote."
+  }
+]

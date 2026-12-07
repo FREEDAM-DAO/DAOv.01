@@ -1,0 +1,7 @@
+[
+  {
+    "check": "row-lines",
+    "target": "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6",
+    "reason": "The dealt collage hero (heroes.json) cuts its product window 28px past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel. Same waiver as the shipped gate-PASS /vote page."
+  }
+]

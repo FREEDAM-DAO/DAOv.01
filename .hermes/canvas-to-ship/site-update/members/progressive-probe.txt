@@ -1,0 +1,21 @@
+Progressive rendering verification — docs/members/index.html
+Date: 2026-12-07 (MST)
+Server: cd docs && python3 -m http.server 8945 (killed after probes)
+Tool: node ~/.hermes/skills/software-development/canvas-to-ship/scripts/mobile-shot.mjs http://127.0.0.1:8945/members/ 1440 900 <out.png> <probe>
+
+PROBE 1 — WAIT_MS=15000 (progressive-15s.png)
+{"rows":1,"firstRow":"#1\tFounder\t0x3ACb…919d\tOct 1, 2026\t↗","status":"Scanning chain… 2,232,000 / 2,898,675 blocks · 1 member(s) so far","tableDisplay":"table"}
+PASS: >=1 data row (genesis Founder mint #1, join date resolved) within 15s while status still scanning.
+
+PROBE 2 — WAIT_MS=120000 (progressive-final.png)
+{"rows":1,"rowsText":["#1 | Founder | 0x3ACb…919d | Oct 1, 2026 | ↗"],"status":"Verified 1 member on-chain — scan complete.","tableDisplay":"table"}
+PASS: full ~2.9M-block scan completed in background; final verified count in status; 1 member on-chain (genesis Founder only).
+
+Notes:
+- First 120s attempt (before chunk-level recovery) died on a sustained HTTP 429 burst after rpcCall's 2 retries;
+  added failed-chunk re-queue with growing cooldown (1.5s x pass, up to 6 passes) so throttling cannot kill the scan.
+  rpcCall keeps exactly 2 retries with exponential backoff + jitter for 429/5xx/network/parse/transient RPC errors.
+- Chain remains the only source of truth (no snapshot file). Contract 0x9af71751842C9fcE04e8f10473DDa43A8f9409B7,
+  MINTED_TOPIC, DEPLOY_BLOCK 49516009, ?rpc= override, #status/#members-table IDs, dedupe-by-number (latest block wins),
+  TIER_NAMES, and Map-cached block timestamps all preserved.
+- Gate tap-size fix: transparent ::before expands the ↗ explorer link hit box past 44px on phones (no visual change).

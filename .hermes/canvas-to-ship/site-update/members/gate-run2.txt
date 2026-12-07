@@ -1,0 +1,5 @@
+gate: checking index.html (software); this takes a few minutes on a CPU Chrome
+gate: no open FAIL
+  WAIVED row-lines section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-: The dealt collage hero (heroes.json) cuts its product window 28px past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel. Same waiver as the shipped gate-PASS /vote page.
+  15 WARN (not blocking), first: assets (the page); nav header.nav > div.wrap.nav__bar > a.nav__; spill div.wrap > div.hero-text.grid > div.hero; same-action div.grid.grid--top > article.card.card--; copy-buttons header.nav > div.wrap.nav__bar > div.nav
+GATE: PASS

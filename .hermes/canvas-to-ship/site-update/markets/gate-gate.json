@@ -1,0 +1,211 @@
+{
+ "start": "2026-12-07T07:43:07.351Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-07T07:44:49.719Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": "..",
+  "kind": "software",
+  "category": null,
+  "primary": null,
+  "rounds": 3,
+  "start": "2026-12-07T07:43:07.351Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "88bdcc4ec54ed42d",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "row-lines",
+    "where": "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/markets · Explorer Market\"",
+    "msg": "a clipped carousel: its window runs 732-1360px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/markets · Explorer Market\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"F FREEDAM\"",
+    "msg": "the nav is lopsided: its first item starts 8px inside the content's edge (80px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "spill",
+    "where": "div.wrap > div.hero-text.grid > div.hero__art.span-6 > div.ly-piece.ly-piece--note \"Stake intent 0 gas ✓Signed EIP-712 in yo\"",
+    "msg": "runs 64px past the left edge of the panel it sits on (div.wrap > div.hero-text.grid > div.hero__art.span-6 > div.ly-piece.ly-piece--main) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "same-action",
+    "where": "div.grid.grid--top > article.card.card--open > p.t-small > a.link:nth-of-type(2) \"How staking works\"",
+    "msg": "\"How staking works\" is a button in one place and a text link in another: one action in two looks",
+    "fix": "show one action one way: the same button wherever it repeats, or a text link everywhere",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Explore markets\"",
+    "msg": "2 labels for one target /markets/index.html#markets: \"Explore markets\", \"Explore the markets\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Explore markets\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(3) > a \"Contact\"",
+    "msg": "\"Contact\" goes to #contact, the block it already sits in",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "section#how > div.wrap > div.btn-row > a.btn.btn--primary \"Explore the markets\"",
+    "msg": "stands 291px down from the nearest text of its block (\"Verified outcome, public recor\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.d-rows > div.d-row:nth-of-type(1) > div > b \"Transition briefing timeline\"",
+    "msg": "shortened with an ellipsis (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.d-rows > div.d-row:nth-of-type(1) > div > small \"US Federal · deadline 2027-01-03\"",
+    "msg": "cut 11px at the bottom by the overflow of section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"Stake your Aura.\"",
+    "msg": "42% of the section is empty: 608px of empty rows between its content, 3% beside content that covers under half the container, in its 1544px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-em-dash",
+    "msg": "4 em dashes in the body (budget 2)",
+    "fix": "use a comma, a colon, parentheses or a full stop where each is natural (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   },
+   {
+    "check": "copy-rhythm",
+    "msg": "32% of sentences are 4 words or fewer",
+    "fix": "join the fragments that carry one thought (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 98,
+   "layout": 4
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "row-lines",
+   "where": "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/markets · Explorer Market\"",
+   "msg": "a clipped carousel: its window runs 732-1360px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/markets · Explorer Market\""
+   ],
+   "reason": "The dealt collage hero (heroes.json) cuts its product window past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel. Same composition shipped gate-PASS on /vote."
+  }
+ ],
+ "warnCount": 13,
+ "at": "2026-12-07T07:44:49.720Z"
+}

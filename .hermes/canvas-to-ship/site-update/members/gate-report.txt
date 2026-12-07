@@ -1,0 +1,75 @@
+FREEDAM member directory — snapshot+verify hybrid — gate report
+Page: docs/members/index.html (taste-kit civic-gold)
+Date: 2026-12-07 (MST)
+
+FIX APPLIED
+- New scripts/sync-members.js (node + ethers 6.17.0 from repo node_modules): scans
+  MembershipMinted logs from DEPLOY_BLOCK 49516009 for contract
+  0x9af71751842C9fcE04e8f10473DDa43A8f9409B7, topic
+  0x6e55d1e60f34b9b33d9c2309e5020b4d5246e723e3f8e56c1a293e8d06dddd6b,
+  CHUNK 9000, concurrency 4, patient retries/backoff on 429 (6 attempts/request,
+  8 re-queue passes with growing cooldown), resolves join timestamps from block
+  timestamps, dedupes by member number latest-block-wins. Ran once -> real data:
+  docs/data/members.json {asOf, members:[{number,address,tier,joined,blockNumber}]}.
+  Result: 1 member — #1 Founder, 0x3ACb94DB8d968cB35393A72394Ff16460e66919d,
+  joined 2026-10-01T06:03:12.000Z, block 49516026. 2,899,037 blocks / 323 chunks
+  scanned; two 429 retries recovered; exit 0.
+- Page hybrid: fetch('/data/members.json') FIRST, paint rows instantly with
+  "Snapshot as of <date> · verifying on-chain…"; then the existing progressive
+  chain scan reconciles in the background (chain wins: update/append). End status
+  "Verified N member(s) on-chain — scan complete."; on scan failure keep snapshot
+  rows + "Chain check unavailable — snapshot as of <date>". All existing IDs
+  (#status, #members-table), ?rpc=/?contract=/?fromBlock= overrides, TIER_NAMES,
+  row markup and retry/backoff logic preserved.
+- Stable height: .dir-roll (status+table region) reserved min-height
+  calc(var(--hm,1)*9.5svh) = 160px on phone; .dir-frame phone min-height 820->740px.
+  Content (1519px) stays under the 1544px budget so the section min-height
+  (2*100lvh = 1688px) dominates identically in empty/snapshot/verified/fallback
+  states. #directory height at 390x844 = 1688px (exactly 2 screens) in every state.
+
+TASTE GATE (cd docs/members && node gate.mjs --start index.html && node gate.mjs)
+Run 1: GATE: PASS  (no open FAIL; screen-height finding gone)
+Run 2: GATE: PASS  (fresh --start + run; identical findings -> deterministic)
+Waivers: 1 (max 5) — row-lines on the dealt collage hero, a genuine false positive
+  (the heroes.json collage cuts its product window 28px past the frame edge by
+  design into empty margin; same waiver as the shipped gate-PASS /vote page).
+WARNs: 15, non-blocking (assets/nav/spill/same-action/copy-buttons/links/etc.).
+No kit files or .impeccable/config.json edited.
+
+--- gate run 1 (verbatim) ---
+gate: checking index.html (software); this takes a few minutes on a CPU Chrome
+gate: no open FAIL
+  WAIVED row-lines section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-: The dealt collage hero (heroes.json) cuts its product window 28px past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel. Same waiver as the shipped gate-PASS /vote page.
+  15 WARN (not blocking), first: assets (the page); nav header.nav > div.wrap.nav__bar > a.nav__; spill div.wrap > div.hero-text.grid > div.hero; same-action div.grid.grid--top > article.card.card--; copy-buttons header.nav > div.wrap.nav__bar > div.nav
+GATE: PASS
+
+--- gate run 2 (verbatim) ---
+gate: checking index.html (software); this takes a few minutes on a CPU Chrome
+gate: no open FAIL
+  WAIVED row-lines section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-: The dealt collage hero (heroes.json) cuts its product window 28px past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel. Same waiver as the shipped gate-PASS /vote page.
+  15 WARN (not blocking), first: assets (the page); nav header.nav > div.wrap.nav__bar > a.nav__; spill div.wrap > div.hero-text.grid > div.hero; same-action div.grid.grid--top > article.card.card--; copy-buttons header.nav > div.wrap.nav__bar > div.nav
+GATE: PASS
+
+IMPECCABLE (cd repo root && npx impeccable detect docs/members/index.html)
+0 anti-patterns found. 1 advisory note (repeating-stripes-gradient on the kit fx
+ground — advisory only, not counted as a failure). EXIT 0.
+
+PROBES (node mobile-shot.mjs against cd docs && python3 -m http.server 8946; server killed after)
+WAIT_MS=6000:  rowCount 1, secH 1688 — "#1 Founder 0x3ACb…919d Oct 1, 2026 ↗"
+               painted instantly from snapshot; status "Scanning chain… 720,000 /
+               2,899,348 blocks · 1 member(s) so far" (background verify running).
+WAIT_MS=90000: rowCount 1, secH 1688 — status "Verified 1 member on-chain — scan
+               complete." (chain reconcile finished).
+Honest fallback (dead-RPC override, no public-endpoint load): rowCount 1, secH 1688
+               — status "Chain check unavailable — snapshot as of Dec 7, 2026".
+Probes spaced >=60s apart (and a 60s cooldown after the gate runs) to avoid RPC 429
+self-hammering. Full probe log: hybrid-probe.txt.
+
+VERDICT
+gate_status: PASS
+gate_deterministic: true (two independent --start+run cycles, identical PASS)
+impeccable_exit: 0
+probe_6s: 1 row from snapshot instantly, secH 1688
+probe_90s: "Verified 1 member on-chain — scan complete.", secH 1688
+Files touched: docs/members/index.html, scripts/sync-members.js, docs/data/members.json
+No git commit/push, no vercel.

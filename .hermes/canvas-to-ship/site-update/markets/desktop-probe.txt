@@ -1,0 +1,2 @@
+PROBE {"errs":[],"h1bottom":324,"secs":[{"id":"hero","top":120,"bottom":836,"h":900},{"id":"markets","top":1020,"bottom":1730,"h":900},{"id":"how","top":1920,"bottom":2625,"h":900},{"id":"contact","top":2820,"bottom":3528,"h":900}]}
+SHOT /Users/bigmovementfoundation/Developer/DAOv.01/.hermes/canvas-to-ship/site-update/markets/desktop.png

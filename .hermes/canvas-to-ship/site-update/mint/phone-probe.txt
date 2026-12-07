@@ -1,0 +1,2 @@
+PROBE {"errs":[],"h1bottom":224,"checksBg":"#ece6d8","secs":[{"id":"hero","top":96,"bottom":820,"h":844},{"id":"mint","top":940,"bottom":2444,"h":1688},{"id":"how","top":2628,"bottom":4159,"h":1688},{"id":"contact","top":4316,"bottom":5860,"h":1688}]}
+SHOT /Users/bigmovementfoundation/Developer/DAOv.01/.hermes/canvas-to-ship/site-update/mint/phone.png

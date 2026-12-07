@@ -1,0 +1,25 @@
+SCRIPT PRESERVATION DIFF — docs/markets/view.html (Policy Market detail + EIP-712 stake intent)
+
+PRESERVED BLOCK 1: <script src="/assets/fd.js"></script>
+  byte-for-byte identical: True
+PRESERVED BLOCK 2: market-detail + stake-flow IIFE (the only inline logic script in the original)
+  byte-for-byte identical: True  (original 10492 bytes, rebuilt 10492 bytes)
+  unified diff line count: 0
+PRESERVED BLOCK 3: <noscript> fallback — identical: True
+
+Security-critical invariants verified present & unchanged in the rebuilt inline script:
+  EIP-712 domain name          True
+  domain version               True
+  chainId 11155420             True
+  verifyingContract fallback   True
+  Stake types                  True
+  POST /api/intent             True
+  fetch /data/markets.json     True
+  OP Sepolia switch 0x8274f    True
+  ethers 6.13.4 import         True
+  strict id PM-### guard       True
+
+Element IDs preserved: market-root, stake-side, stake-side-label, stake-dial, stake-connect, stake-status (all created/queried by the unchanged IIFE).
+NEW addition scripts (not in the original, do not alter preserved logic): kit m-enter/mo-js head lines,
+  footer Motion-toggle init (window.fdInstallMotionToggle), phone lit-card palette override (~1.2s),
+  and the kit system.js / motion.js / layout.js modules. fd.css link replaced by page CSS (markup, not script).

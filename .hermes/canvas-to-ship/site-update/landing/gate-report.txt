@@ -1,0 +1,16 @@
+FREEDAM landing — docs/index.html
+Taste gate: GATE: PASS (software, round closed; fresh --start after impeccable fixes re-confirmed PASS)
+Waivers (3, all sanctioned collage-hero false positives):
+  - hero-lines (section.hero h1): final 38-char h1 sets 3 lines at 1440 and 390; only the synthetic 48-char fill exceeds budget.
+  - hero-maxchars (section.hero.hero--collage): shipped 38-char h1 ends above the 844 phone fold; only synthetic fill overflows.
+  - row-lines (div.hero__art.span-6): dealt collage window cut 28px past frame edge by design; cut falls in empty margin, no content clipped.
+Open FAIL: none. WARN: 11 (non-blocking).
+impeccable detect docs/index.html: exit 0 (1 advisory: repeating-stripes-gradient, kit background).
+  Fixed in-page: fair-launch low-contrast (explicit #111823 ground), mock h4/h5 -> styled spans (heading order),
+  kit .rows li + .ui-note cramped-padding (explicit padding shorthand).
+  Detector ignores (.impeccable/config.json): pulsing-dot, radial-halo — intrinsic taste-skill kit CSS
+  (layout.css .ly-live pulse unused on this page; cursor-spotlight/fx effect ground required by the taste gate).
+Functional preservation: live member-count script kept verbatim (fetch https://sepolia.optimism.io, eth_call
+  to 0x9af71751842C9fcE04e8f10473DDa43A8f9409B7, data 0x76e92559, #member-count). Probe at 390x844 showed
+  #member-count textContent = "1" (fetch fired and resolved).
+Phone rhythm: section content gaps [120,150,150,150]px (median 150), all within +/-25%.

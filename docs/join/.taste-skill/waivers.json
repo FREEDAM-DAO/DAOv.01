@@ -1,0 +1,12 @@
+[
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "Final h1 is 28 characters and sets in 3 lines at 1440 (80.6px/519px) and 2 at 390 (44.8px/342px), verified by headless range-rect measurement; only the checker's synthetic 45-character fill exceeds the split hero's 3-line budget."
+  },
+  {
+    "check": "hero-maxchars",
+    "target": "section.hero.hero--split",
+    "reason": "Shipped 28-character h1 ends above the 844px phone fold with the media frame (hero-fold passes); only the synthetic 45-character fill overflows past the fold. Verified by headless render at 390x844."
+  }
+]

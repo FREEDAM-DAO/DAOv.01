@@ -1,0 +1,2 @@
+PROBE {"errs":[],"title":"PM-001 · Should Congress codify the Presidential transition briefing timeline? | FREEDAM DAO","marketH1":"Should Congress codify the Presidential transiti","lcd":"PROPOSED","stakingH2":"Staking","defRows":8,"policyLink":"https://www.congress.gov/browse","checksBg":"#111823","notifyBg":"#111823","motionToggle":true}
+SHOT .hermes/canvas-to-ship/site-update/markets-view/desktop.png

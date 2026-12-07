@@ -1,0 +1,16 @@
+:root {
+  /* FREEDAM civic gold — brand-pinned overrides of the dealt warm-black-gold block */
+  --p-bg: #0c1118; --p-surface: #111823; --p-ink: #ece6d8; --p-muted: #9a9588;
+  --p-accent: #c4a35a; --p-accent-ink: #0c1118; --p-action: #c4a35a; --p-action-ink: #0c1118;
+  --p-inv-bg: #ece6d8; --p-inv-surface: #ddd6c6; --p-inv-ink: #0c1118; --p-inv-muted: #3b4457;
+  --p-inv-accent: #0c1118; --p-inv-accent-ink: #ece6d8; --p-inv-action: #0c1118; --p-inv-action-ink: #ece6d8;
+  --font-display: "EB Garamond", Georgia, serif;
+  --font-text: "Public Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.012em;
+  --display-tracking-xl: -0.018em;
+  --ly-scale: 1.12;
+  --steel: #3b4457;
+  --gold-bright: #e0c97a;
+}

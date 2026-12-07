@@ -1,0 +1,309 @@
+{
+ "start": "2026-12-07T08:28:35.182Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-07T08:30:21.465Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 3,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T08:34:06.257Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://127.0.0.1:8944/markets/view.html?id=PM-001",
+  "root": null,
+  "kind": "software",
+  "category": "policy market",
+  "primary": "Stake your Aura",
+  "rounds": 3,
+  "start": "2026-12-07T08:28:35.182Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "ec6b835bc949a1ec:f7bfc413",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "9a5b4c33caa77590",
+ "page": "http://127.0.0.1:8944/markets/view.html?id=PM-001",
+ "found": {
+  "fails": [
+   {
+    "check": "row-lines",
+    "where": "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/markets/view · PM-001 Mar\"",
+    "msg": "a clipped carousel: its window runs 732-1360px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/markets/view · PM-001 Mar\""
+    ]
+   },
+   {
+    "check": "hero-maxchars",
+    "where": "section.hero.hero--collage section.hero.hero--collage \"Read the market. Stake your Aura\"",
+    "msg": "with a 48-character h1 (heroes.json maxChars): ends at y 869, past the fold (844): 1.03 screens tall",
+    "fix": "shorten the h1 or give the hero room for the longest headline",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-maxchars"
+    ],
+    "wheres": [
+     "section.hero.hero--collage section.hero.hero--collage \"Read the market. Stake your Aura\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"F FREEDAM\"",
+    "msg": "the nav is lopsided: its first item starts 8px inside the content's edge (80px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "spill",
+    "where": "div.wrap > div.hero-text.grid > div.hero__art.span-6 > div.ly-piece.ly-piece--note \"Stake intent 0 gas ✓Signed EIP-712 in yo\"",
+    "msg": "runs 64px past the left edge of the panel it sits on (div.wrap > div.hero-text.grid > div.hero__art.span-6 > div.ly-piece.ly-piece--main) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div > div.fd-panel > div > h2 \"Staking\"",
+    "msg": "\"Staking\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Stake your Aura\"",
+    "msg": "\"Stake your Aura\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "section#how > div.wrap > div.section-head > span.section-label \"How an Aura stake locks in.\"",
+    "msg": "1 line of plain text set larger than the section headings (38px against h2 16px)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(3) > a \"Contact\"",
+    "msg": "\"Contact\" goes to #contact, the block it already sits in",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "section#how > div.wrap > div.btn-row > a.btn.btn--primary \"Stake your Aura\"",
+    "msg": "stands 242px down from the nearest text of its block (\"Stored pending, locked Sunday \")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#market \"Should Congress codify the Presidential \"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Should Congress codify t\" 155); 98 words a screen across the page (295 words in 3 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"stake your aura\"",
+    "msg": "\"stake your aura\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "dl > div.fd-defrow:nth-of-type(2) > dd > a \"View the source policy ↗\"",
+    "msg": "a 166x17px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.d-rows > div.d-row:nth-of-type(2) > div > b \"Stake window\"",
+    "msg": "cut 9px at the bottom by the overflow of section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--collage / section#market",
+    "msg": "121px between these sections, -32% against the median 178px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#how / footer#contact",
+    "msg": "229px between these sections, +29% against the median 178px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "section#market > div.wrap > div.grid.grid--top > div.frame.span-6 \"PM-001 · US FEDERAL Should Congress codi\"",
+    "msg": "stacked at this width, the visual starts 15px under the text and buttons above it (\"PM-001 · US FEDERAL Should Con\"): it reads glued to them",
+    "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hole",
+    "where": "section#market \"Should Congress codify the Presidential \"",
+    "msg": "an empty hole 232x248px inside the section (29% of the screen's height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"Stake your Aura.\"",
+    "msg": "42% of the section is empty: 608px of empty rows between its content, 3% beside content that covers under half the container, in its 1544px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-em-dash",
+    "msg": "4 em dashes in the body (budget 2)",
+    "fix": "use a comma, a colon, parentheses or a full stop where each is natural (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 97,
+   "layout": 5
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "row-lines",
+   "where": "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/markets/view · PM-001 Mar\"",
+   "msg": "a clipped carousel: its window runs 732-1360px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/markets/view · PM-001 Mar\""
+   ],
+   "reason": "The dealt collage hero (heroes.json) cuts its product window past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel. Same composition shipped gate-PASS on /vote."
+  },
+  {
+   "check": "hero-maxchars",
+   "where": "section.hero.hero--collage section.hero.hero--collage \"Read the market. Stake your Aura\"",
+   "msg": "with a 48-character h1 (heroes.json maxChars): ends at y 869, past the fold (844): 1.03 screens tall",
+   "fix": "shorten the h1 or give the hero room for the longest headline",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-maxchars"
+   ],
+   "wheres": [
+    "section.hero.hero--collage section.hero.hero--collage \"Read the market. Stake your Aura\""
+   ],
+   "reason": "The checker fills the h1 to its synthetic 48-character worst case (heroes.json maxChars); the page's real h1 'Read the market. Stake your Aura.' is 33 characters and fits the phone fold, verified by screenshot. Kit sanctions waiving the synthetic fill when the final h1 fits."
+  }
+ ],
+ "warnCount": 18,
+ "at": "2026-12-07T08:34:06.260Z"
+}

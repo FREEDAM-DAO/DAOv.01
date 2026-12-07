@@ -1,0 +1,12 @@
+GATE: PASS  (tasteskill gate.mjs on docs/mint/index.html; final verification run)
+gate.json status=pass round=0 of 3 open FAILs=0
+waivers (3): hero-lines; hero-maxchars; row-lines
+  - hero-lines: Final h1 'Mint your soulbound FRDM-ID.' is 28 characters and sets in 3 lines at 1440 (h1 bottom y324 of 900) and 3 at 390 (bottom y224 of 844); only the checker's synthetic 48-character fill exceeds the collage hero's 3-line budget. Shipped headline verified to fit by headless render.
+  - hero-maxchars: Shipped 28-character h1 ends above the 844px phone fold with the art frame; only the synthetic 48-character fill overflows past y844. Verified by headless render at 390x844.
+  - row-lines: The dealt collage hero (heroes.json) cuts its product window past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel. Same composition shipped gate-PASS on /vote.
+impeccable detect (repo root): exit 0, 0 anti-patterns, 1 advisory (repeating-stripes-gradient, kit ground; not counted)
+rhythm + JS-init probes (mobile-shot.mjs with window.onerror capture):
+  desktop: gaps=[184, 210, 195] median=195 within+/-25%=True window.__errs=[]
+  phone: gaps=[120, 184, 157] median=157 within+/-25%=True window.__errs=[] phone checklist --u-bg=#ece6d8
+script-diff.txt: 0 diff lines on the preserved logic; CONTRACT 0x9af71751842C9fcE04e8f10473DDa43A8f9409B7, RPC https://sepolia.optimism.io, chain 0xaa37dc (11155420), ABI, fetch('./proofs.json'), fetch('/data/markets.json'), view.html?id= links, /assets/fd.js include all unchanged.
+live-init evidence: mint read totalMembers=1, merkleRoot open (pill green 'Open'), prices 0.001/0.01 ETH; markets rendered 5 proposed cards, data-as-of filled, fdTabs selected, fd motion switch installed.

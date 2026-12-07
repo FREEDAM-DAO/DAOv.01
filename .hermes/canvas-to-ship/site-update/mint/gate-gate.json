@@ -1,0 +1,310 @@
+{
+ "start": "2026-12-07T07:41:11.967Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-07T07:42:58.196Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": null,
+  "primary": null,
+  "rounds": 3,
+  "start": "2026-12-07T07:41:11.967Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "2384d49b43d80985",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "row-lines",
+    "where": "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/mint · FRDM-ID Mint IDMem\"",
+    "msg": "a clipped carousel: its window runs 732-1360px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/mint · FRDM-ID Mint IDMem\""
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 48 characters (this hero's maxChars in heroes.json), not the page's own: it takes 5 lines at 1440, 3 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   },
+   {
+    "check": "hero-maxchars",
+    "where": "section.hero.hero--collage section.hero.hero--collage \"Mint your soulbound FRDM-ID. sou\"",
+    "msg": "with a 48-character h1 (heroes.json maxChars): ends at y 864, past the fold (844): 1.02 screens tall",
+    "fix": "shorten the h1 or give the hero room for the longest headline",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-maxchars"
+    ],
+    "wheres": [
+     "section.hero.hero--collage section.hero.hero--collage \"Mint your soulbound FRDM-ID. sou\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"F FREEDAM\"",
+    "msg": "the nav is lopsided: its first item starts 8px inside the content's edge (80px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "spill",
+    "where": "div.wrap > div.hero-text.grid > div.hero__art.span-6 > div.ly-piece.ly-piece--note \"Mint receipt Soulbound ✓Minted to your o\"",
+    "msg": "runs 64px past the left edge of the panel it sits on (div.wrap > div.hero-text.grid > div.hero__art.span-6 > div.ly-piece.ly-piece--main) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Mint ID\"",
+    "msg": "\"Mint ID\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Mint your FRDM-ID\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Mint ID\"",
+    "msg": "2 labels for one target /index.html#mint: \"Mint ID\", \"Mint your FRDM-ID\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Mint ID\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(3) > a \"Contact\"",
+    "msg": "\"Contact\" goes to #contact, the block it already sits in",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Governance\"",
+    "msg": "\"Governance\" goes to /vote, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Join\"",
+    "msg": "\"Join\" goes to /join, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link \"Mint ID\"",
+    "msg": "\"Mint ID\" goes to /mint, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(2) > a \"Directory\"",
+    "msg": "\"Directory\" goes to /members, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "section#how > div.wrap > div.btn-row > a.btn.btn--primary \"Mint your FRDM-ID\"",
+    "msg": "stands 291px down from the nearest text of its block (\"Confirm in your wallet Your me\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#mint \"Mint your FRDM-ID. Open mint on Optimism\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Mint your FRDM-ID. Open \" 120); 74 words a screen across the page (223 words in 3 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.d-win__body > div.d-main > div.d-main__head > span.d-btn \"Connect wallet\"",
+    "msg": "runs past the edge of its box div.d-win__body > div.d-main > div.d-main__head > span.d-btn (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--collage / section#mint",
+    "msg": "117px between these sections, -30% against the median 167px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"Mint your FRDM-ID.\"",
+    "msg": "42% of the section is empty: 608px of empty rows between its content, 3% beside content that covers under half the container, in its 1544px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 101,
+   "layout": 5
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "row-lines",
+   "where": "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/mint · FRDM-ID Mint IDMem\"",
+   "msg": "a clipped carousel: its window runs 732-1360px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-6 \"freedamdao.org/mint · FRDM-ID Mint IDMem\""
+   ],
+   "reason": "The dealt collage hero (heroes.json) cuts its product window past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel. Same composition shipped gate-PASS on /vote."
+  },
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 48 characters (this hero's maxChars in heroes.json), not the page's own: it takes 5 lines at 1440, 3 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ],
+   "reason": "Final h1 'Mint your soulbound FRDM-ID.' is 28 characters and sets in 3 lines at 1440 (h1 bottom y324 of 900) and 3 at 390 (bottom y224 of 844); only the checker's synthetic 48-character fill exceeds the collage hero's 3-line budget. Shipped headline verified to fit by headless render."
+  },
+  {
+   "check": "hero-maxchars",
+   "where": "section.hero.hero--collage section.hero.hero--collage \"Mint your soulbound FRDM-ID. sou\"",
+   "msg": "with a 48-character h1 (heroes.json maxChars): ends at y 864, past the fold (844): 1.02 screens tall",
+   "fix": "shorten the h1 or give the hero room for the longest headline",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-maxchars"
+   ],
+   "wheres": [
+    "section.hero.hero--collage section.hero.hero--collage \"Mint your soulbound FRDM-ID. sou\""
+   ],
+   "reason": "Shipped 28-character h1 ends above the 844px phone fold with the art frame; only the synthetic 48-character fill overflows past y844. Verified by headless render at 390x844."
+  }
+ ],
+ "warnCount": 16,
+ "at": "2026-12-07T07:42:58.197Z"
+}

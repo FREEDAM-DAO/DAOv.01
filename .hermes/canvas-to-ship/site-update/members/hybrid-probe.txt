@@ -1,0 +1,23 @@
+=== hybrid probe: WAIT_MS=6000 (snapshot instant paint) ===
+url: http://127.0.0.1:8946/members/  (real RPC, real page)
+cooldown 60s after gate runs before probing
+PROBE {"secH":1688,"rowCount":1,"rows":["#1Founder0x3ACb…919dOct 1, 2026↗"],"status":"Scanning chain… 720,000 / 2,899,348 blocks · 1 member(s) so far","tableDisplay":"table","rollH":160,"frameH":740}
+SHOT probe-6s.png
+
+=== hybrid probe: WAIT_MS=90000 (background chain reconcile) ===
+spacing >=60s after the 6s probe to avoid RPC 429 self-hammering
+PROBE {"secH":1688,"rowCount":1,"rows":["#1Founder0x3ACb…919dOct 1, 2026↗"],"status":"Verified 1 member on-chain — scan complete.","tableDisplay":"table","rollH":160,"frameH":740}
+SHOT probe-90s.png
+
+=== honest-fallback state (snapshot rows kept, chain unavailable; dead RPC override, no public-endpoint load) ===
+PROBE {"secH":1688,"rowCount":1,"rows":["#1Founder0x3ACb…919dOct 1, 2026local"],"status":"Chain check unavailable — snapshot as of Dec 7, 2026","tableDisplay":"table","rollH":160,"frameH":740}
+SHOT probe-fallback.png
+
+=== determinism summary ===
+#directory section height at 390x844 = 1688px (exactly 2 screens) in EVERY state:
+  empty (gate server, snapshot 404 + chain scan): 1688px -> gate screen-height PASS (both runs)
+  snapshot instant (6s probe): 1688px, 1 row
+  chain-verified (90s probe): 1688px, 1 row, 'Verified 1 member on-chain — scan complete.'
+  honest fallback (chain unavailable): 1688px, 1 row kept
+Reserved .dir-roll min-height calc(var(--hm,1)*9.5svh)=160px + .dir-frame phone min-height 740px
+keep content (1519px) under the 1544px budget so the section min-height (2*100lvh=1688) dominates identically.

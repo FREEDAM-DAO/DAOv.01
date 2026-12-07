@@ -1,0 +1,139 @@
+{
+  "title": "FREEDAM site-wide civic-gold update (Dec 6, 2026)",
+  "columns": [
+    {
+      "title": "1 \u00b7 Plan",
+      "cards": [
+        {
+          "id": "p1",
+          "label": "Scope: 6 pages",
+          "note": "landing, join, members, mint, markets, ledger"
+        },
+        {
+          "id": "p2",
+          "label": "Shared shell from /vote",
+          "note": "nav, footer, tokens, kit assets"
+        },
+        {
+          "id": "p3",
+          "label": "Brand copy sources",
+          "note": "vault DESIGN.md / PRODUCT.md / landing copy",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "2 \u00b7 Build (preserve all JS)",
+      "cards": [
+        {
+          "id": "b1",
+          "label": "Landing /",
+          "note": "vault civic-gold copy onto kit"
+        },
+        {
+          "id": "b2",
+          "label": "/join",
+          "note": "onboarding steps"
+        },
+        {
+          "id": "b3",
+          "label": "/members",
+          "note": "directory fetch intact"
+        },
+        {
+          "id": "b4",
+          "label": "/mint",
+          "note": "payable contract flow intact"
+        },
+        {
+          "id": "b5",
+          "label": "/markets",
+          "note": "explorer + stake intent intact"
+        },
+        {
+          "id": "b6",
+          "label": "/ledger",
+          "note": "Aura ledger view intact"
+        }
+      ]
+    },
+    {
+      "title": "3 \u00b7 Polish",
+      "cards": [
+        {
+          "id": "t1",
+          "label": "taste gate x6",
+          "note": "GATE: PASS each"
+        },
+        {
+          "id": "t2",
+          "label": "impeccable x6",
+          "note": "exit 0 each"
+        },
+        {
+          "id": "t3",
+          "label": "Prototype + push approval",
+          "color": "green"
+        }
+      ]
+    }
+  ],
+  "links": [
+    [
+      "p2",
+      "b1"
+    ],
+    [
+      "p2",
+      "b2"
+    ],
+    [
+      "p2",
+      "b3"
+    ],
+    [
+      "p2",
+      "b4"
+    ],
+    [
+      "p2",
+      "b5"
+    ],
+    [
+      "p2",
+      "b6"
+    ],
+    [
+      "b1",
+      "t1"
+    ],
+    [
+      "b2",
+      "t1"
+    ],
+    [
+      "b3",
+      "t1"
+    ],
+    [
+      "b4",
+      "t1"
+    ],
+    [
+      "b5",
+      "t1"
+    ],
+    [
+      "b6",
+      "t1"
+    ],
+    [
+      "t1",
+      "t2"
+    ],
+    [
+      "t2",
+      "t3"
+    ]
+  ]
+}

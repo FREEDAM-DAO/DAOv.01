@@ -34,4 +34,5 @@ Thumbs.db
 npm-debug.log*
 
 # taste gate build state (waivers.json tracked separately as provenance)
-docs/vote/.taste-skill/
+docs/.taste-skill/
+docs/*/.taste-skill/

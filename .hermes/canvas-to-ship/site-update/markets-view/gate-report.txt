@@ -1,0 +1,6 @@
+gate: checking http://127.0.0.1:8944/markets/view.html?id=PM-001 (software); this takes a few minutes on a CPU Chrome
+gate: no open FAIL
+  WAIVED row-lines section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-: The dealt collage hero (heroes.json) cuts its product window past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel. Same composition shipped gate-PASS on /vote.
+  WAIVED hero-maxchars section.hero.hero--collage section.hero.hero--collage "Read the market. Stake yo: The checker fills the h1 to its synthetic 48-character worst case (heroes.json maxChars); the page's real h1 'Read the market. Stake your Aura.' is 33 characters and fits the phone fold, verified by screenshot. Kit sanctions waiving the synthetic fill when the final h1 fits.
+  18 WARN (not blocking), first: nav header.nav > div.wrap.nav__bar > a.nav__; spill div.wrap > div.hero-text.grid > div.hero; copy-headings div > div.fd-panel > div > h2 "Staking"; copy-buttons header.nav > div.wrap.nav__bar > div.nav; heading-scale section#how > div.wrap > div.section-hea
+GATE: PASS

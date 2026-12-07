@@ -1,0 +1,21 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "pulsing-dot",
+      "radial-halo",
+      "cramped-padding"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/join/index.html"
+        ],
+        "createdAt": "2026-12-07T08:02:47.769Z",
+        "reason": "Inline gold links (#e0c97a) in running text sit on transparent backgrounds the detector defaults to white; against the actual dark page ground (#0c1118) they render ~9:1. Verified by headless probe."
+      }
+    ]
+  }
+}

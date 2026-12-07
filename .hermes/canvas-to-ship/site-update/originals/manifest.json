@@ -1,0 +1,53 @@
+{
+  "index": {
+    "script_blocks": 1,
+    "addresses": [
+      "0x9af71751842C9fcE04e8f10473DDa43A8f9409B7"
+    ],
+    "fetches": [
+      "https://sepolia.optimism.io"
+    ],
+    "lines": 419
+  },
+  "join_index": {
+    "script_blocks": 0,
+    "addresses": [],
+    "fetches": [],
+    "lines": 134
+  },
+  "members_index": {
+    "script_blocks": 1,
+    "addresses": [
+      "0x6e55d1e60f34b9b33d9c2309e5020b4d5246e723",
+      "0x9af71751842C9fcE04e8f10473DDa43A8f9409B7"
+    ],
+    "fetches": [],
+    "lines": 194
+  },
+  "mint_index": {
+    "script_blocks": 1,
+    "addresses": [
+      "0x9af71751842C9fcE04e8f10473DDa43A8f9409B7"
+    ],
+    "fetches": [
+      "./proofs.json"
+    ],
+    "lines": 434
+  },
+  "markets_index": {
+    "script_blocks": 1,
+    "addresses": [],
+    "fetches": [
+      "/data/markets.json"
+    ],
+    "lines": 127
+  },
+  "ledger_index": {
+    "script_blocks": 1,
+    "addresses": [],
+    "fetches": [
+      "/data/ledger.json"
+    ],
+    "lines": 154
+  }
+}

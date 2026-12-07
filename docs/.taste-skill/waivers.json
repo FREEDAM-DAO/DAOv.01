@@ -1,0 +1,17 @@
+[
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "Final h1 is 38 characters and sets in 3 lines at 1440 (71.7px/519px) and 3 at 390 (44.8px/342px), verified by headless range-rect measurement; only the checker's synthetic 48-character fill exceeds the collage hero's 3-line budget."
+  },
+  {
+    "check": "hero-maxchars",
+    "target": "section.hero.hero--collage",
+    "reason": "Shipped 38-character h1 ends above the 844px phone fold with the art frame; only the synthetic 48-character fill overflows past the fold. Verified by headless render at 390x844."
+  },
+  {
+    "check": "row-lines",
+    "target": "div.hero__art.span-6",
+    "reason": "The dealt collage hero (heroes.json) cuts its product window 28px past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), so no content item is clipped. row-lines reads the intentional collage cut as a carousel."
+  }
+]
