@@ -1,0 +1,7 @@
+gate: checking index.html (software); this takes a few minutes on a CPU Chrome
+gate: no open FAIL
+  WAIVED row-lines section.hero.hero--collage > div.wrap > div.hero-text.grid > div.hero__art.span-: The dealt collage hero (heroes.json) cuts its product window 28px past the frame's right edge by design; the cut falls in empty margin after the status chips and head button (76px/48px clearance), verified by screenshot that no content item is clipped. row-lines reads the intentional collage cut as a carousel.
+  WAIVED hero-lines section.hero h1: Final h1 is 36 characters and sets in 2 lines at 1440 and 3 at 390; only the checker's synthetic 48-character fill exceeds the collage hero's 3-line budget. Shipped headline verified to fit by headless render.
+  WAIVED hero-maxchars section.hero.hero--collage section.hero.hero--collage "FREEDAM ballots for FRDM-: Shipped 36-character h1 ends above the 844px phone fold with the art frame; only the synthetic 48-character fill overflows to y915. Verified by headless render at 390x844.
+  17 WARN (not blocking), first: nav header.nav > div.wrap.nav__bar > a.nav__; spill div.wrap > div.hero-text.grid > div.hero; links div.span-2.footer__col:nth-of-type(5) > ; links div.wrap.nav__bar > nav.nav__links > div; links div.wrap.nav__bar > nav.nav__links > div
+GATE: PASS

@@ -1,0 +1,22 @@
+{
+  "proposals": [
+    {
+      "id": "FIP-001",
+      "title": "Founding Ratification of the FREEDAM DAO Constitution and Governance Framework",
+      "status": "Voting Open",
+      "type": "Constitutional",
+      "choices": [
+        "For / Ratify",
+        "Against / Reject",
+        "Abstain"
+      ],
+      "voting_starts": "2026-10-15T00:00:00Z",
+      "voting_ends": "2027-03-31T23:59:59Z",
+      "quorum_percentage": 25,
+      "weighting": "Aura",
+      "membership_contract": "0x9af71751842C9fcE04e8f10473DDa43A8f9409B7",
+      "chain_id": 11155420,
+      "source": "governance/proposals/FIP-001-founding-ratification.md"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "FREEDAM /vote — sovereign ballot pipeline (Dec 6, 2026)",
+  "columns": [
+    {"title": "1 · Plan", "cards": [
+      {"id": "p1", "label": "Scope locked", "note": "UI rebuild + ballot recording (page currently discards signatures)"},
+      {"id": "p2", "label": "Brand: civic gold", "note": "DESIGN.md engraved-charter world; EB Garamond + Public Sans"},
+      {"id": "p3", "label": "Storyboard approved", "note": "user pre-approved pipeline run", "color": "green"}
+    ]},
+    {"title": "2 · Build", "cards": [
+      {"id": "b1", "label": "ledger/lib/ballot.js", "note": "EIP-712 Vote validation, mirrors intent.js pattern"},
+      {"id": "b2", "label": "docs/api/ballot.js", "note": "Vercel function: verify sig, membership, replay-safe storage"},
+      {"id": "b3", "label": "Rebuild vote page", "note": "civic-gold world, wire POST /api/ballot, remove discard banner"},
+      {"id": "b4", "label": "Tests: node --test", "note": "shape, sig, replay, window, endpoint e2e"}
+    ]},
+    {"title": "3 · Polish", "cards": [
+      {"id": "t1", "label": "taste gate.mjs", "note": "real-browser checker, 3 rounds max"},
+      {"id": "t2", "label": "impeccable detect", "note": "brand compliance gate"},
+      {"id": "t3", "label": "Commit + vault mirror", "note": "push/deploy = user decision", "color": "green"}
+    ]}
+  ],
+  "links": [["p3", "b1"], ["b1", "b2"], ["b2", "b3"], ["b3", "b4"], ["b4", "t1"], ["t1", "t2"], ["t2", "t3"]]
+}
