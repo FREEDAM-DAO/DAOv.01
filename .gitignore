@@ -36,3 +36,6 @@ npm-debug.log*
 # taste gate build state (waivers.json tracked separately as provenance)
 docs/.taste-skill/
 docs/*/.taste-skill/
+
+# Hermes build-agent scratch (gate screenshots, reports)
+.hermes/
